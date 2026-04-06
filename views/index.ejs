@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Events</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .event-card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .event-card form {
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+            margin: 0;
+            display: inline;
+        }
+
+        .attendee-list {
+            list-style-type: disc;
+            margin: 5px 0 10px 20px;
+            padding: 0;
+        }
+
+        .attendee-name {
+            color: #2c3e50;
+            font-size: 0.95em;
+            margin-bottom: 2px;
+        }
+
+        #close-logic {
+            display: none;
+        }
+
+        #close-logic:checked ~ .alert-content {
+            display: none;
+        }
+
+        .alert-content {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-label {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .nav-home {
+            color: #3498db;
+            background: #e1f0fa;
+        }
+
+        .nav-create {
+            color: #555;
+        }
+
+        .nav-bookmarks {
+            color: #e67e22;
+        }
+
+        .nav-waitlist {
+            color: #f39c12;
+        }
+
+        .nav-logout {
+            color: #e53e3e;
+            margin-left: auto;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .filter-link {
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .toggle-link {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-bar {
+                flex-wrap: wrap;
+            }
+
+            .nav-logout {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome, <%= username %></h1>
+
+    <nav class="nav-bar">
+        <a href="/events" class="nav-link nav-home">🏠 Home</a>
+        <a href="/events/create" class="nav-link nav-create">➕ Post New Event</a>
+        <a href="/events/bookmarks" class="nav-link nav-bookmarks">⭐ My Interests (<%= userBookmarks ? userBookmarks.length : 0 %>)</a>
+        <a href="/waitlist" class="nav-link nav-waitlist">⏳ My Waitlisted Events (<%= typeof waitlistedCount !== 'undefined' ? waitlistedCount : 0 %>)</a>
+        <a href="/account" class="nav-link">My Account</a>
+        <a href="/logout" class="nav-link nav-logout">Logout</a>
+    </nav>
+
+    <div class="filter-grid">
+        <form action="/events" method="GET">
+            <label><strong>Search By Title:</strong></label><br>
+            <input type="text" name="searchTitle" placeholder="e.g. Workshop" style="margin: 10px 0;"><br>
+            <button type="submit">Search Name</button>
+            <a href="/events" class="filter-link">Clear</a>
+        </form>
+        <form action="/events" method="GET">
+            <label><strong>Search By Date:</strong></label><br>
+            <input type="date" name="searchDate" style="margin: 10px 0;"><br>
+            <button type="submit">Filter Date</button>
+            <a href="/events" class="filter-link">Clear</a>
+        </form>
+    </div>
+
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+        <div class="alert-container">
+            <input type="checkbox" id="close-logic">
+            <div class="alert-content">
+                <span><strong>Success!</strong> <%= successMessage %></span>
+                <label for="close-logic" class="close-label">&times;</label>
+            </div>
+        </div>
+    <% } %>
+
+    <% if (notifications && notifications.length > 0) { %>
+    <div style="margin: 20px 0;">
+        <h3 style="color: #2c3e50;">Notifications</h3>
+
+        <% notifications.forEach(notification => { %>
+            <div style="
+                background: #fff8e1;
+                border-left: 5px solid #f39c12;
+                padding: 12px;
+                margin-bottom: 10px;
+                border-radius: 6px;
+            ">
+                <p style="margin: 0; font-weight: bold;">🔔 <%= notification.message %></p>
+                <p style="margin: 5px 0 0 0; font-size: 0.85em; color: #666;">
+                    <%= new Date(notification.createdAt).toLocaleString() %>
+                </p>
+            </div>
+        <% }) %>
+    </div>
+    <% } %>
+
+    <div style="margin: 20px 0;">
+        <a href="/events"
+           class="toggle-link"
+           style="background-color: <%= typeof currentFilter === 'undefined' || !currentFilter ? '#3498db' : '#ccc' %>;">
+            All Upcoming Events
+        </a>
+
+        <!-- link to my bookmarked events page -->
+        <a href="/events?filter=mine"
+           class="toggle-link"
+           style="background-color: <%= typeof currentFilter !== 'undefined' && currentFilter === 'mine' ? '#3498db' : '#ccc' %>;">
+            My Registered Events
+        </a>
+    </div>
+
+    <hr>
+
+    <h2><%= typeof currentFilter !== 'undefined' && currentFilter === 'mine' ? 'My Registered Events' : 'Upcoming Events' %></h2>
+
+    <% if (events.length > 0) { %>
+        <% events.forEach(event => { %>
+            <div class="event-card">
+                <h3><%= event.title %></h3>
+                <p><strong>Description:</strong> <%= event.description %></p>
+                <p>
+                    <strong>Date & Time:</strong>
+                    <%= event.date ? new Date(event.date).toDateString() : 'TBA' %>
+                    <%= event.startTime ? 'from ' + event.startTime : '' %>
+                    <%= event.endTime ? 'to ' + event.endTime : '' %>
+                </p>
+                <p><strong>Location:</strong> <%= event.location %></p>
+                <p><strong>Organized by:</strong> <%= event.organizerName %></p>
+
+                <p>
+                    <strong>Capacity:</strong> <%= event.attendees.length %> / <%= event.maxAttendees %>
+                    <% if (event.waitlist && event.waitlist.length > 0) { %>
+                        <span style="color: #e67e22;">(Waitlist: <%= event.waitlist.length %>)</span>
+                    <% } %>
+                </p>
+
+                <p><strong>Students Attending:</strong></p>
+
+                <% if (event.attendeeNames && event.attendeeNames.length > 0) { %>
+                    <ul class="attendee-list">
+                        <% event.attendeeNames.forEach(name => { %>
+                            <li class="attendee-name"><%= name %></li>
+                        <% }) %>
+                    </ul>
+                <% } else if (event.attendees && event.attendees.length > 0) { %>
+                    <p style="color: #666; font-style: italic; margin-left: 10px;">
+                        <%= event.attendees.length %> student(s) registered (Names loading...)
+                    </p>
+                <% } else { %>
+                    <p style="color: #888; font-style: italic; margin-left: 10px;">No RSVPs yet.</p>
+                <% } %>
+
+                <% if (user === event.organizer.toString() && event.waitlistNames && event.waitlistNames.length > 0) { %>
+                    <p><strong>Students on Waitlist:</strong></p>
+                    <ul class="attendee-list">
+                        <% event.waitlistNames.forEach(name => { %>        <%# if user is the organiser then he can see the actual names of the waitlisted students. regular users can only see the number of waitlisted people %>
+                            <li class="attendee-name" style="color: #e67e22;"><%= name %></li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+
+                <div class="event-actions" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <% if (user === event.organizer.toString()) { %>
+                        <form action="/events/delete" method="POST" onsubmit="return confirm('Delete this event?');">
+                            <input type="hidden" name="eventId" value="<%= event._id %>">
+                            <button type="submit" style="background: white; color: red; border: 1px solid red; margin-bottom: 10px;">Delete Event</button>
+                        </form>
+
+                        <div style="border: 1px dashed #3498db; padding: 15px; border-radius: 8px; background-color: #fcfdff;">
+                            <h4 style="margin-top: 0;">✎ Update Event</h4>
+                            <form action="/events/edit" method="POST">
+                                <input type="hidden" name="eventId" value="<%= event._id %>">
+
+                                <label>New Title:</label>
+                                <input type="text" name="title" value="<%= event.title %>" style="width: 100%; margin-bottom: 10px;"><br>
+
+                                <label>New Description:</label>
+                                <textarea name="description" style="width: 100%; margin-bottom: 10px;"><%= event.description %></textarea><br>
+
+                                <label>New Date:</label>
+                                <input type="date" name="date" value="<%= event.date ? new Date(event.date).toLocaleDateString('sv-SE') : '' %>" style="margin-bottom: 10px;"><br>
+
+                                <label>New Location:</label>
+                                <input type="text" name="location" value="<%= event.location %>" style="width: 100%; margin-bottom: 10px;"><br>
+
+                                <label>New Start Time:</label>
+                                <input type="time" name="startTime" value="<%= event.startTime %>"><br>
+
+                                <label>New End Time:</label>
+                                <input type="time" name="endTime" value="<%= event.endTime %>" style="margin-bottom: 10px;"><br>
+
+                                <label>Max Capacity:</label>
+                                <input type="number" name="maxAttendees" value="<%= event.maxAttendees %>" style="width: 60px;"><br>
+
+                                <button type="submit" style="background: #5cb85c; color: white; margin-top: 10px;">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <p style="font-size: 0.8em; color: #888; margin-top: 10px;">🛡️ You are the organizer</p>
+                    <% } else { %>
+                        <div style="display: flex; flex-direction: column; gap: 10px; width: fit-content;">
+                            <% if (event.isUserAttending) { %>
+                                <button disabled style="background: #5cb85c; color: white;">Registered ✓</button>
+                                <form action="/events/cancel-rsvp" method="POST">
+                                    <input type="hidden" name="eventId" value="<%= event._id %>">
+                                    <button type="submit" style="background: #e74c3c; color: white; width: 100%;">Cancel RSVP</button>
+                                </form>
+                            <% } else if (event.isUserWaitlisted) { %>
+                                <button disabled style="background: #f39c12; color: white;">Waitlisted ⏳</button>
+                                <form action="/waitlist/leave" method="POST">
+                                    <input type="hidden" name="eventId" value="<%= event._id %>">
+                                    <button type="submit" style="background: #e74c3c; color: white; width: 100%;">Leave Waitlist</button>
+                                </form>
+                            <% } else { %>
+                                <% if (event.attendees.length < event.maxAttendees) { %>
+                                    <form action="/events/rsvp" method="POST">
+                                        <input type="hidden" name="eventId" value="<%= event._id %>">
+                                        <button type="submit" style="background: #3498db; color: white; width: 100%;">RSVP Now</button>
+                                    </form>
+                                <% } else { %>
+                                    <form action="/waitlist/join" method="POST">
+                                        <input type="hidden" name="eventId" value="<%= event._id %>">
+                                        <button type="submit" style="background: #f39c12; color: white; width: 100%;">Join Waitlist</button>
+                                    </form>
+                                <% } %>
+                            <% } %>
+
+                            <!-- button to bookmark the event -->
+                            <form action="/events/bookmarks/toggle" method="POST">
+                                <input type="hidden" name="eventId" value="<%= event._id %>">
+                                <% let isSaved = (typeof userBookmarks !== 'undefined') && userBookmarks.map(id => id.toString()).includes(event._id.toString()); %>
+                                <button type="submit" style="background-color: <%= isSaved ? '#e67e22' : '#3498db' %>; color: white; width: 100%;">
+                                    <%= isSaved ? '★ Saved' : '☆ Save Interest' %>
+                                </button>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>🔍 No events found.</p>
+    <% } %>
+</body>
+</html>

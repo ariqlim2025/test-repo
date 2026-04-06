@@ -1,0 +1,154 @@
+[{
+  "_id": {
+    "$oid": "69ccf8df4cea0d324cf045a8"
+  },
+  "username": "Hee Junnn",
+  "role": "user",
+  "password": "$2b$10$JOO4/YiTjCYWpbrHbWZ2Uu7ahm4CumKYxupuvrqECJjb2K9tQOnGK",
+  "email": "heejunnn@smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-01T10:52:15.388Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7b2f1fa793a450d849e3"
+  },
+  "username": "camille",
+  "role": "user",
+  "password": "$2b$10$f6Blcmq/.prCSy7A80nBAuiQTd5vXDk1PYUr6ZrqPFLf5BjQ5uA.S",
+  "email": "camille@law.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:32:47.842Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7c1e4f312c4e65c5b855"
+  },
+  "username": "minhee",
+  "role": "user",
+  "password": "$2b$10$MQ0LsLL4NVHJRPtR7.o7fuXVldyNa3LrrlZmgiQZyUSjBpWU/cat.",
+  "email": "minhee@smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:36:46.958Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7c774f312c4e65c5b857"
+  },
+  "username": "gladys123",
+  "role": "user",
+  "password": "$2b$10$z3llGLDMHQ3YeV0khEe7KOi8KFRhUa.C96IvPEk8C/xQgWkSyvNou",
+  "email": "gladys.kee@smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:38:15.589Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7d114f312c4e65c5b878"
+  },
+  "username": "manoj",
+  "role": "user",
+  "password": "$2b$10$.AsqFLiiRgMrE63tWcnOoeiwaa/UNk.5q8iJgyOBlVsR535nIa4cu",
+  "email": "manoj@computing.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:40:49.950Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7d574f312c4e65c5b886"
+  },
+  "username": "tate.mcrae",
+  "role": "user",
+  "password": "$2b$10$MY.Wr0Y1EyuCRZRF.OYM3e2CoYtnL2At5HvEFSJ6xZevqrpzwbduO",
+  "email": "tate.mcrae.2025@business.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:41:59.390Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7dc74f312c4e65c5b894"
+  },
+  "username": "emily1",
+  "role": "user",
+  "password": "$2b$10$ruDRoAv7ELv2kvuZ4GXgTuG9S7lRN4ehbAt9CyIos29xoRgwFIbFG",
+  "email": "emily.lim@business.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:43:51.086Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7fd34f312c4e65c5b8ca"
+  },
+  "username": "jack.hughes",
+  "role": "user",
+  "password": "$2b$10$XrmOsu.wHuPiuGLbG1WkT.bKXMxx1v4PB5XtZ5Ts52Fp4/InQXgS6",
+  "email": "jack.hughes@economics.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:52:35.487Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7ffd4f312c4e65c5b8d8"
+  },
+  "username": "laufey",
+  "role": "user",
+  "password": "$2b$10$2rffyvLaJ6XNxNLSTYCVAePcOPCN2tCILtbn8dv9DjFDP0QNn9IC.",
+  "email": "laufey@business.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:53:17.472Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf81434f312c4e65c5b8f2"
+  },
+  "username": "varshni",
+  "role": "user",
+  "password": "$2b$10$uLvcAufxKijYLFNgdgXeoePQBVLq.nXEbuVu6zLOVbv2nCVGQyjwe",
+  "email": "ragavarshni.2025@computing.smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T08:58:43.184Z"
+  },
+  "notifications": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf81a64f312c4e65c5b8f4"
+  },
+  "username": "john1",
+  "role": "user",
+  "password": "$2b$10$kqXbPH9Ms0HWjPqpF9UBwOIWbwBjYaSrNjCn1q9JNgkmyJrJtu7lG",
+  "email": "john.lim@smu.edu.sg",
+  "dateJoined": {
+    "$date": "2026-04-03T09:00:22.396Z"
+  },
+  "notifications": [],
+  "__v": 0
+}]

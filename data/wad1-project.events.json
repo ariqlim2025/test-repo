@@ -1,0 +1,168 @@
+[{
+  "_id": {
+    "$oid": "69ccfbad4cea0d324cf0464c"
+  },
+  "title": "Poker ",
+  "description": "Tournament...",
+  "date": {
+    "$date": "2026-04-04T00:00:00.000Z"
+  },
+  "startTime": "18:31",
+  "endTime": "22:02",
+  "rsvpDeadline": {
+    "$date": "2026-04-10T00:00:00.000Z"
+  },
+  "location": "SMU SOE SR4-3",
+  "organizer": {
+    "$oid": "69ccf8df4cea0d324cf045a8"
+  },
+  "attendees": [
+    {
+      "$oid": "69cf7dc74f312c4e65c5b894"
+    }
+  ],
+  "waitlist": [],
+  "maxAttendees": 50,
+  "updatedAt": {
+    "$date": "2026-04-01T11:04:13.902Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69cf7cc24f312c4e65c5b863"
+  },
+  "title": "SMU Bowling Club's Starry Night",
+  "description": "A night of games, chats, bonding and (cough cough) responsible drinking",
+  "date": {
+    "$date": "2026-04-17T00:00:00.000Z"
+  },
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "rsvpDeadline": {
+    "$date": "2026-04-17T00:00:00.000Z"
+  },
+  "location": "fort canning hill",
+  "organizer": {
+    "$oid": "69cf7c774f312c4e65c5b857"
+  },
+  "attendees": [
+    {
+      "$oid": "69cf7dc74f312c4e65c5b894"
+    }
+  ],
+  "waitlist": [],
+  "maxAttendees": 70,
+  "updatedAt": {
+    "$date": "2026-04-03T08:39:30.277Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69cf7cf84f312c4e65c5b872"
+  },
+  "title": "Microsoft Learn, Hack and Explore",
+  "description": "Networking, workshops, keynote sessions and office tours!",
+  "date": {
+    "$date": "2026-04-27T00:00:00.000Z"
+  },
+  "startTime": "14:00",
+  "endTime": "18:00",
+  "rsvpDeadline": {
+    "$date": "2026-04-27T00:00:00.000Z"
+  },
+  "location": "Cecil Street, Microsoft Office",
+  "organizer": {
+    "$oid": "69cf7c774f312c4e65c5b857"
+  },
+  "attendees": [],
+  "waitlist": [],
+  "maxAttendees": 100,
+  "updatedAt": {
+    "$date": "2026-04-03T08:40:24.523Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7d444f312c4e65c5b880"
+  },
+  "title": "SMU Wine Tasting",
+  "description": "wine sampling of various fine wine, FOC!",
+  "date": {
+    "$date": "2026-05-03T00:00:00.000Z"
+  },
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "rsvpDeadline": {
+    "$date": "2026-05-03T00:00:00.000Z"
+  },
+  "location": "SMU SOE SR4-3",
+  "organizer": {
+    "$oid": "69cf7d114f312c4e65c5b878"
+  },
+  "attendees": [],
+  "waitlist": [],
+  "maxAttendees": 100,
+  "updatedAt": {
+    "$date": "2026-04-03T08:41:40.399Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69cf7da74f312c4e65c5b88e"
+  },
+  "title": "Fireside Chats with Tate!",
+  "description": "you're invited to a cozy fireside chat with Tate, one of our SMU Alumni who wrote hit songs such as Just Keep Watching, Siren Sounds, etc! ",
+  "date": {
+    "$date": "2026-05-10T00:00:00.000Z"
+  },
+  "startTime": "18:30",
+  "endTime": "20:00",
+  "rsvpDeadline": {
+    "$date": "2026-05-10T00:00:00.000Z"
+  },
+  "location": "SMU KGC Events Room Level 5",
+  "organizer": {
+    "$oid": "69cf7d574f312c4e65c5b886"
+  },
+  "attendees": [
+    {
+      "$oid": "69cf7dc74f312c4e65c5b894"
+    }
+  ],
+  "waitlist": [],
+  "maxAttendees": 5,
+  "updatedAt": {
+    "$date": "2026-04-03T08:43:19.095Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "69cf7de74f312c4e65c5b89c"
+  },
+  "title": "SMU Vivace",
+  "description": "cca fair!",
+  "date": {
+    "$date": "2026-06-10T00:00:00.000Z"
+  },
+  "startTime": "10:00",
+  "endTime": "18:00",
+  "rsvpDeadline": {
+    "$date": "2026-06-10T00:00:00.000Z"
+  },
+  "location": "smu t-junction",
+  "organizer": {
+    "$oid": "69cf7dc74f312c4e65c5b894"
+  },
+  "attendees": [],
+  "waitlist": [],
+  "maxAttendees": 1000,
+  "updatedAt": {
+    "$date": "2026-04-03T08:44:23.173Z"
+  },
+  "__v": 0
+}]
